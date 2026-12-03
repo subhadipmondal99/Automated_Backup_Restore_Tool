@@ -1,0 +1,5 @@
+OPERATING SYSTEMS QUESTION PAPER
+
+1. What is an operating system?
+2. Explain process management.
+3. What is deadlock?

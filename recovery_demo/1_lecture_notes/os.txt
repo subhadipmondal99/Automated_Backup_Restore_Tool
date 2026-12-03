@@ -1,0 +1,10 @@
+OPERATING SYSTEMS
+
+Topic: Process Management
+
+An operating system manages processes.
+A process is a program in execution.
+Topic: Memory Management
+
+Memory management controls the allocation
+and deallocation of memory.

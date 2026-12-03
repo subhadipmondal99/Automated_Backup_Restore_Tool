@@ -1,0 +1,5 @@
+STUDENT RECORDS
+
+101 - Student A - CSE
+102 - Student B - CSE
+103 - Student C - CSE

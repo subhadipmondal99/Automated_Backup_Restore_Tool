@@ -1,0 +1,6 @@
+OPERATING SYSTEMS
+
+Topic: Process Management
+
+An operating system manages processes.
+A process is a program in execution.
