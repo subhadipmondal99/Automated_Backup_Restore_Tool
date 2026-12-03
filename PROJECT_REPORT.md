@@ -1,98 +1,211 @@
 # MINI PROJECT REPORT
+
 ## Automated Backup and Restore Tool
 
 **Subject:** Operating Systems  
 **Project Type:** Shell Scripting Mini Project  
-**Platform:** Linux  
-**Language:** Bash Shell Script  
-**Duration:** 25 Hours
+**Platform:** Linux (Kali Linux)  
+**Programming Language:** Bash Shell Script  
+**Project Duration:** 25 Hours
+
+---
 
 ## 1. Abstract
-The Automated Backup and Restore Tool is a Linux-based utility developed using Bash shell scripting. It helps protect important files such as lecture notes, examination question papers, and student records from accidental deletion or data loss. The tool copies configured directories into uniquely named, timestamped backup folders. It also provides options to list available backups, verify backup integrity using SHA-256 checksums, restore a selected backup, maintain activity logs, and remove older backups after confirmation.
+
+The Automated Backup and Restore Tool is a Linux-based utility developed using Bash shell scripting. It helps protect important files such as lecture notes, examination question papers, and student records from accidental deletion or data loss.
+
+The application copies configured directories into uniquely named, timestamped backup folders. It provides options to create and list backups, verify file integrity using SHA-256 checksums, restore backed-up data, maintain activity logs, and remove older backups through a retention policy.
+
+The project demonstrates how Linux commands and shell scripting can be combined to automate file management and data recovery operations.
 
 ## 2. Problem Statement
-Faculty members may store academic documents on Linux computers. Accidental deletion, file corruption, or system failure can cause data loss. Manually copying files is inconvenient and may lead to outdated or inconsistent copies. A simple tool is therefore required to create organized backup copies and restore data when needed.
+
+Important academic documents are often stored on computers and may be lost due to accidental deletion, file modification, or system-related problems.
+
+Manually copying files regularly can be time-consuming and may result in outdated or missing backups. Therefore, a simple automated solution is required to create organized backup copies, verify their integrity, and restore files when necessary.
 
 ## 3. Objectives
-- Automate copying of selected directories.
+
+- Automate the backup of selected directories.
 - Maintain multiple timestamped backup versions.
-- Provide a simple menu-driven interface.
-- Restore backed-up files to a chosen destination.
+- Provide a simple menu-driven command-line interface.
+- Restore backed-up contents to a specified destination.
 - Verify backup integrity using SHA-256 checksums.
-- Record operations in a log file.
-- Allow controlled deletion of older backups.
+- Record important operations in an activity log.
+- Manage old backups using a configurable retention policy.
 
 ## 4. Hardware and Software Requirements
-**Hardware:** A computer with sufficient storage for source data and backup copies.  
-**Software:** Linux operating system, Bash shell, and standard Linux command-line utilities such as `cp`, `find`, `date`, and `sha256sum`.
+
+**Hardware Requirements**
+
+- A computer or laptop.
+- Sufficient storage space for source files and backup copies.
+- Keyboard and monitor.
+
+**Software Requirements**
+
+- Linux operating system (Kali Linux, Ubuntu, Debian, or similar).
+- Bash shell.
+- Standard Linux command-line utilities, including `cp`, `find`, `date`, `sha256sum`, `du`, `awk`, `sort`, and `xargs`.
 
 ## 5. System Design
-The user configures source directories in `config/backup.conf`. The main Bash script reads this configuration and presents a menu. During backup, it creates a timestamped directory under the backup root and copies each available source directory. It then generates a SHA-256 checksum manifest. During verification, the manifest is checked. During restore, the chosen backup contents are copied into a destination directory after user confirmation. All major operations are recorded in a log.
 
-## 6. Modules
-1. **Configuration module:** Stores source paths, backup location, log path, and retention count.
-2. **Backup module:** Creates a unique timestamped directory and copies selected folders.
-3. **Listing module:** Displays backup names and approximate sizes.
-4. **Verification module:** Checks file contents against SHA-256 hashes.
-5. **Restore module:** Copies a selected backup into a destination after confirmation.
-6. **Retention module:** Deletes older backups only after listing them and receiving confirmation.
-7. **Logging module:** Records date, time, and operation status.
+The application uses a configuration file to define the source directories, backup storage location, activity log location, and retention count.
+
+The main Bash script reads the configuration and displays an interactive menu.
+
+During a backup operation, the application creates a uniquely named directory using the current date and time. It copies the configured source directories into that directory and generates a SHA-256 checksum manifest.
+
+During verification, the application checks the backed-up files against the stored checksum manifest.
+
+During restoration, the user selects a backup, specifies a destination directory, and confirms the operation. The backup contents are then copied into the destination.
+
+Important operations are recorded in an activity log.
+
+## 6. Project Modules
+
+**1. Configuration Module**
+
+Stores the source directory paths, backup location, log file location, and retention count in `config/backup.conf`.
+
+**2. Backup Module**
+
+Creates a timestamped backup directory and copies the configured source directories into it.
+
+**3. Backup Listing Module**
+
+Displays available backup folders and their approximate storage sizes.
+
+**4. Verification Module**
+
+Uses SHA-256 checksums to verify whether backed-up files match their recorded integrity values.
+
+**5. Restore Module**
+
+Copies the selected backup contents into a user-specified destination directory after confirmation.
+
+**6. Retention Management Module**
+
+Lists available backups and removes older backups according to the selected retention limit after user confirmation.
+
+**7. Logging Module**
+
+Records important operations, timestamps, and their status in the activity log.
 
 ## 7. Algorithms
 
-### Backup algorithm
-1. Read configured source directories.
+### 7.1 Backup Algorithm
+
+1. Read the configured source directories.
 2. Generate a timestamp using the system date and time.
 3. Create a new backup directory.
-4. For each configured source directory:
-   - Check whether it exists.
-   - Copy it into the backup directory.
-   - Record the operation in the log.
-5. Generate SHA-256 checksums for backed-up files.
-6. Display the backup location.
+4. Check each configured source directory.
+5. Copy the available directories into the backup folder.
+6. Generate SHA-256 checksums for the backed-up files.
+7. Save the checksum information in the backup manifest.
+8. Record the operation in the activity log.
+9. Display the backup completion message.
 
-### Restore algorithm
-1. Ask for a backup name and destination.
-2. Validate that the backup exists.
-3. Display the destination and request confirmation.
-4. Copy backup contents into the destination.
-5. Record the restore operation in the log.
+### 7.2 Restore Algorithm
+
+1. Display the available backups.
+2. Select the backup to restore.
+3. Enter the destination directory.
+4. Check the selected backup and destination.
+5. Display the destination and request confirmation.
+6. Copy the backup contents into the destination.
+7. Record the restoration operation in the activity log.
+8. Display the restoration completion message.
 
 ## 8. Operating System Concepts Used
-- **Shell scripting:** Automates a sequence of operating-system commands.
-- **File-system operations:** Creates directories and copies files.
-- **Process execution:** Bash starts utilities such as `cp`, `find`, and `sha256sum`.
-- **File permissions:** Linux permissions determine which files can be read or written.
-- **Time and timestamps:** The system clock gives each backup a unique name.
-- **Logging:** Records operations for later inspection.
-- **Data integrity:** Checksums help detect changes or corruption in backed-up files.
 
-## 9. Testing
-| Test | Action | Expected result |
+**Shell Scripting:** Automates a sequence of Linux commands and operations.
+
+**File System Operations:** Creates directories, copies files, lists files, and manages backup folders.
+
+**Process Execution:** Bash executes external Linux utilities such as `cp`, `find`, and `sha256sum`.
+
+**File Permissions:** Linux permissions control access to source files and destination directories.
+
+**Time and Timestamps:** The system date and time are used to generate unique backup directory names.
+
+**Logging:** Records application activities for future reference.
+
+**Data Integrity:** SHA-256 checksums help detect changes or corruption in backed-up files.
+
+## 9. Testing and Results
+
+The following test cases are used to evaluate the application.
+
+| Test No. | Test Operation | Expected Result |
 |---|---|---|
-| 1 | Create backup | New timestamped folder appears |
-| 2 | List backups | Existing backups are displayed |
-| 3 | Verify unchanged backup | Checksum verification passes |
-| 4 | Restore backup | Files appear in destination |
-| 5 | Modify a backed-up file | Verification reports mismatch |
-| 6 | Cleanup old backups | Older copies are removed only after confirmation |
+| 1 | Create a backup | A new timestamped backup directory is created |
+| 2 | List backups | Available backup directories are displayed |
+| 3 | Verify an unchanged backup | All matching files show `OK` |
+| 4 | Modify a source file and create another backup | A new backup containing the modified file is created |
+| 5 | Modify a file inside a backup copy | Verification detects a checksum mismatch |
+| 6 | Delete an original sample file and restore a backup | The backed-up file is recovered in the destination |
+| 7 | View activity log | Recorded operations are displayed |
+| 8 | Perform retention cleanup | Older backups are removed according to the selected limit after confirmation |
+
+The application was tested in a Kali Linux environment using sample academic files.
 
 ## 10. Advantages
-- Easy to use through a menu.
-- Maintains multiple versions of files.
+
+- Simple and easy-to-use menu-driven interface.
+- Automated backup creation.
+- Maintains multiple timestamped backup versions.
 - Helps recover accidentally deleted files.
-- Detects file changes using checksums.
-- Keeps an activity log.
-- Uses standard Linux utilities and does not require a database.
+- Uses SHA-256 checksums for integrity verification.
+- Maintains an activity log.
+- Provides configurable backup retention.
+- Uses standard Linux utilities without requiring a database.
 
 ## 11. Limitations and Future Scope
-The current implementation stores backups locally. If the same physical disk fails, both original data and backups may be lost. Future improvements may include external-drive or remote-server storage, scheduled backups using `cron`, compression, email notifications, encryption, incremental backups, and a graphical user interface.
+
+### Limitations
+
+- Backups are stored locally by default. If the original files and backups are stored on the same physical disk, disk failure may affect both.
+- The application backs up files and directories rather than creating a complete system image.
+- SHA-256 verifies file integrity but does not encrypt backup contents.
+- Existing files with matching names in the restoration destination may be overwritten.
+- Files being modified during backup may not represent a consistent application-level snapshot.
+
+### Future Scope
+
+The project can be improved by introducing:
+
+- Scheduled backups using Cron jobs.
+- External drive and remote server storage.
+- Backup compression.
+- Encryption for sensitive backup data.
+- Email notifications after backup operations.
+- Incremental backup functionality.
+- A graphical user interface.
 
 ## 12. Conclusion
-The project demonstrates how Bash shell scripting can automate an important system-administration task. It provides timestamped backups, listing, integrity verification, restoration, retention management, and logging. It is suitable as an educational demonstration of Linux file-system operations and basic data-recovery practices.
+
+The Automated Backup and Restore Tool demonstrates how Bash shell scripting can automate an important system administration task.
+
+The application provides timestamped backup creation, backup listing, SHA-256 integrity verification, data restoration, retention management, and activity logging.
+
+Through this project, practical knowledge of Linux file system operations, shell scripting, command execution, file permissions, checksums, and data recovery has been developed.
+
+The project successfully demonstrates the use of basic Operating Systems concepts in a practical Linux environment.
 
 ## 13. References
-- GNU Bash Reference Manual: https://www.gnu.org/software/bash/manual/
-- GNU Coreutils Manual: https://www.gnu.org/software/coreutils/manual/
-- Linux man-pages project: https://www.kernel.org/doc/man-pages/
-- `sha256sum` manual: https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html
+
+1. **GNU Bash Reference Manual:** https://www.gnu.org/software/bash/manual/
+2. **GNU Coreutils Manual:** https://www.gnu.org/software/coreutils/manual/
+3. **Linux Manual Pages:** https://man7.org/linux/man-pages/
+4. **GNU SHA-2 Utilities:** https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html
+
+---
+
+**Project Title:** Automated Backup and Restore Tool  
+**Subject:** Operating Systems  
+**Project Type:** Academic Mini Project  
+**Platform:** Kali Linux  
+**Language:** Bash Shell Scripting
+
+**Developed for academic learning and practical demonstration of Linux-based backup and recovery operations.**
