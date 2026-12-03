@@ -2,7 +2,7 @@
 
 A Linux-based backup and recovery application developed using **Bash Shell Scripting** as an Operating Systems Mini Project. The tool automates directory backups, creates timestamped backup copies, verifies file integrity using SHA-256 checksums, and restores backed-up data when required.
 
-\<p align="center">   \<strong>Operating Systems Mini Project | Linux | Bash Shell Scripting\</strong> \</p>
+**Operating Systems Mini Project | Linux | Bash Shell Scripting**
 
 ## Repository
 
